@@ -147,7 +147,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .gt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
 .gt button{position:absolute;top:4px;right:4px;padding:2px 8px}
 .gp{margin-bottom:12px}
-.gi{flex:0 0 72%;aspect-ratio:1;scroll-snap-align:start;border:0;padding:0;background:var(--ln);border-radius:18px;overflow:hidden;cursor:pointer;display:block;box-shadow:0 6px 16px rgba(20,48,59,.18)}
+.gi{flex:0 0 120px;aspect-ratio:1;scroll-snap-align:start;border:0;padding:0;background:var(--ln);border-radius:12px;overflow:hidden;cursor:pointer;display:block;box-shadow:0 6px 16px rgba(20,48,59,.18)}
 .gi img{width:100%;height:100%;object-fit:cover;display:block}.gd{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mut);margin:8px 0 10px}
 /* ---- professional redesign ---- */
 .hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(20,48,59,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 4px 18px rgba(8,20,26,.25)}
@@ -267,8 +267,24 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .wn{background:#fff3cd;color:#664d03;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;margin:0 0 12px;text-align:left}
 /* ---- anti-save ---- */
 img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+/* ---- latest squad card ---- */
+.lsx{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--ln);box-shadow:0 1px 2px rgba(20,48,59,.06),0 8px 20px rgba(20,48,59,.06);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.lsx .lsi2{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(224,102,58,.13);color:var(--ember);flex:none}
+.lsx .lsi2 svg{width:24px;height:24px}
+.lsx .lst{flex:1;min-width:0}
+.lsx .lst b{display:block;font-size:17px;line-height:1.3}
+.lsx .lst small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsx .lsa{color:var(--mut);font-size:24px;line-height:1}
+.lsx:active{transform:scale(.985)}
+.lsx.hint{border-style:dashed;cursor:default}
+.lsm{max-width:420px;padding:0 0 22px}
+.lsp{position:relative;background:#0b1f27;border-radius:26px 26px 0 0}
+.lsp img{display:block;width:100%;max-height:62vh;object-fit:contain}
+.lsb{padding:16px 20px 0;text-align:center}
+.lsb h3{margin:10px 0 4px;font-size:22px;line-height:1.3}
+.lsb p{margin:0;color:var(--mut)}
 @media(min-width:820px){
-.pg{grid-template-columns:repeat(6,1fr)}.gi{flex-basis:340px}.jg{grid-template-columns:repeat(4,1fr)}.ach>img{aspect-ratio:21/9}
+.pg{grid-template-columns:repeat(6,1fr)}.gi{flex-basis:170px}.jg{grid-template-columns:repeat(4,1fr)}.ach>img{aspect-ratio:21/9}
 .stt{max-width:1120px;padding:0 24px 22px}
 .hd>div,.wrap{max-width:1120px}
 .hd>div{padding:12px 24px}
@@ -386,7 +402,7 @@ function render(){
 <nav class="mn" id="mn"><div class="mh"><img src="${E(S.logo)}" alt=""><div><b>${E(n1)}</b><small>${E(n2)}</small></div></div><div class="mlk">${NAV.map(x=>`<a class="mi${(location.hash||'#home')===x[0]?' on':''}" data-a="go" href="${x[0]}"><span class="mic">${svg(x[2])}</span>${x[1]}</a>`).join('')}</div><div class="mfn"><button class="mi" data-a="dark"><span class="mic">${svg(isDark()?'sun':'moon')}</span>ডার্ক মোড: ${isDark()?'চালু':'বন্ধ'}</button>${adm?`<button class="mi" data-a="adm"><span class="mic">${svg('edit')}</span>অ্যাডমিন প্যানেল</button>`:''}<button class="mi" data-a="${adm||usr?'out':'in'}"><span class="mic">${svg(adm||usr?'logout':'login')}</span>${adm||usr?'লগ আউট':'সাইন ইন'}</button></div></nav>
 <main class="wrap">${V[location.hash.slice(1)]?V[location.hash.slice(1)]():`
 <section class="bn">${b.img?`<img src="${E(b.img)}" alt="">`:ART}<div class="bt">${b.t?`<b>${E(b.t)}</b>`:''}${b.s?`<span>${E(b.s)}</span>`:''}<div class="cta"><a class="p" href="#events">ইভেন্ট দেখুন</a><a class="s" href="#members">আমাদের সদস্য</a></div></div></section>
-<section><h2 class="sh">আমাদের বিভাগ</h2><div class="gr">${S.tiles.map(t=>A(url(t.u||ROUTE[t.t]),'tl',`<span class="ti">${tIcon(t.i)}</span><em>${E(t.t)}</em>`,t.t)).join('')}</div></section>
+${lsCard()}<section><h2 class="sh">আমাদের বিভাগ</h2><div class="gr">${S.tiles.map(t=>A(url(t.u||ROUTE[t.t]),'tl',`<span class="ti">${tIcon(t.i)}</span><em>${E(t.t)}</em>`,t.t)).join('')}</div></section>
 <section><h2 class="sh">ক্লাবের মুহূর্ত</h2><div class="sl">${ph.join('')}</div><div class="dt">${ph.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></section>
 ${comSec()}${A(tel(S.sp.num),'sb',`<span class="sbi">${I.ph}</span><span class="sbt"><b>${E(S.sp.t)}</b></span>${S.sp.num?'<span class="sbc">কল করুন</span>':''}`,S.sp.t)}
 <section><h2 class="sh">যোগাযোগ</h2><div class="ct"><b class="cnm">${E(S.cn)}</b><div class="cr">${A(tel(S.phone),'cx',`<span class="cc" style="background:#3d7d78">${I.ph}</span><small>মোবাইল</small>`,'মোবাইল')}${A(S.wa?'https://wa.me/'+dg(S.wa):'','cx',`<span class="cc" style="background:#25d366">${I.wa}</span><small>ওয়াটসঅ্যাপ</small>`,'ওয়াটসঅ্যাপ')}${A(S.mail?'mailto:'+S.mail:'','cx',`<span class="cc" style="background:#ea4335">${I.ml}</span><small>ইমেইল</small>`,'Gmail')}</div></div></section>
@@ -400,7 +416,7 @@ function initSl(){clearInterval(iv);const s=$('.sl'),d=[...document.querySelecto
 function toast(m){const t=$('#ts');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
 function tgl(on){menu=on===undefined?!menu:on;$('#mn').classList.toggle('on',menu);$('#sc').hidden=!menu}
 function dark(){const r=document.documentElement;r.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('th',r.dataset.theme)}catch(e){}render()}
-$('#app').onclick=e=>{const t=e.target.closest('[data-a],[data-na],#sc,#mbtn,[data-m],[data-lb],[data-gf],[data-ex]');if(!t)return;if(t.dataset.m!==undefined)return openMem(+t.dataset.m);if(t.dataset.lb!==undefined)return openLb(+t.dataset.lb);if(t.dataset.gf!==undefined){gf=t.dataset.gf;return render()}if(t.dataset.ex!==undefined)return t.classList.toggle('open');
+$('#app').onclick=e=>{const t=e.target.closest('[data-a],[data-na],#sc,#mbtn,[data-m],[data-lb],[data-gf],[data-ex],[data-ls]');if(!t)return;if(t.dataset.m!==undefined)return openMem(+t.dataset.m);if(t.dataset.lb!==undefined)return openLb(+t.dataset.lb);if(t.dataset.ls!==undefined)return openLs();if(t.dataset.gf!==undefined){gf=t.dataset.gf;return render()}if(t.dataset.ex!==undefined)return t.classList.toggle('open');
  if(t.hasAttribute('data-na')){e.preventDefault();return toast('এটি এখনো যোগ করা হয়নি')}
  if(t.id==='mbtn'||t.id==='sc')return tgl();
  const a=t.dataset.a;tgl(false);
@@ -410,7 +426,7 @@ const gp=(o,p)=>p.split('.').reduce((a,k)=>a[k],o),sp=(o,p,v)=>{const k=p.split(
 const SEC=[['🏷️ নাম ও লোগো',[['name','ক্লাবের নাম'],['logo','লোগো','img',256]]],
 ['🔗 হেডার আইকন',[['fb','Facebook লিংক'],['yt','YouTube লিংক']]],
 ['🖼️ ব্যানার',[['bn.img','ব্যানার ছবি','img',1200],['bn.t','বড় লেখা'],['bn.s','ছোট লেখা']]],
-['🔲 বাটন','tiles'],['👥 সদস্য','members'],['🏛️ পরিচালনা কমিটি','committee'],['🖼️ গ্যালারি','gallery'],['📅 ইভেন্ট','events'],['👕 জার্সি','jerseys'],['🏅 অর্জন','achievements'],['📖 পরিচিতি','about'],['📷 স্লাইডারের ছবি','photos'],
+['🔲 বাটন','tiles'],['👥 সদস্য','members'],['🏛️ পরিচালনা কমিটি','committee'],['📋 সর্বশেষ স্কোয়াড','ls'],['🖼️ গ্যালারি','gallery'],['📅 ইভেন্ট','events'],['👕 জার্সি','jerseys'],['🏅 অর্জন','achievements'],['📖 পরিচিতি','about'],['📷 স্লাইডারের ছবি','photos'],
 ['🤝 স্পনসর বাটন',[['sp.t','বাটনের লেখা'],['sp.num','ফোন নাম্বার (ট্যাপ করলে কল খুলবে)']]],
 ['📞 যোগাযোগ',[['cn','নাম'],['phone','মোবাইল নাম্বার'],['wa','ওয়াটসঅ্যাপ নাম্বার'],['mail','Gmail ঠিকানা (হেডারেও ব্যবহার হয়)']]],
 ['🦶 ফুটার',[['ft','ফুটারের লেখা']]]];
@@ -422,7 +438,7 @@ function drawAd(){const o=[...document.querySelectorAll('#ad details')].map(d=>d
  $('#ad').innerHTML=`<div class="ad"><div class="wrap"><h1 class="h2" style="font-size:22px">অ্যাডমিন প্যানেল</h1>${SEC.map(([t,f])=>`<details><summary>${t}</summary><div class="fb">${typeof f==='string'?UI[f]():f.map(fld).join('')}</div></details>`).join('')}<div class="sv"><button class="pb o" data-x="save">সংরক্ষণ ও প্রকাশ</button><button class="pb g" data-x="close">বন্ধ</button></div></div></div>`;
  document.querySelectorAll('#ad details').forEach((d,i)=>d.open=!!o[i])}
 const pic=(f,w,q)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),m=new Image();m.onload=()=>{const r=Math.min(1,w/m.width),c=document.createElement('canvas');c.width=m.width*r;c.height=m.height*r;c.getContext('2d').drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL(w<=256?'image/webp':'image/jpeg',q))};m.onerror=no;m.src=u});
-$('#ad').oninput=e=>{const t=e.target,d=t.dataset;if(d.p)sp(D,d.p,t.value);else if(d.ti)D.tiles[d.ti][d.tf]=t.value;else if(d.mf)D.members[d.mi][d.mf]=t.value;else if(d.gs)GS[d.gs]=d.gs==='d'?t.value:+t.value;else if(d.cf)D[d.cc][+d.ci][d.cf]=['y','mo','dd'].includes(d.cf)?+t.value:t.value;else if(d.gg){const f=d.gk,v=['y','mo','dd'].includes(f)?+t.value:t.value;d.gg.split(',').forEach(i=>{D.gallery[+i][f]=v})}};
+$('#ad').oninput=e=>{const t=e.target,d=t.dataset;if(d.p)sp(D,d.p,t.value);else if(d.ti)D.tiles[d.ti][d.tf]=t.value;else if(d.mf)D.members[d.mi][d.mf]=t.value;else if(d.gs)GS[d.gs]=d.gs==='d'?t.value:+t.value;else if(d.cf)D[d.cc][+d.ci][d.cf]=['y','mo','dd'].includes(d.cf)?+t.value:t.value;else if(d.lsf){D.ls[d.lsf]=+t.value}else if(d.gg){const f=d.gk,v=['y','mo','dd'].includes(f)?+t.value:t.value;d.gg.split(',').forEach(i=>{D.gallery[+i][f]=v})}};
 $('#ad').onchange=async e=>{const t=e.target,d=t.dataset;try{
  if(d.img&&t.files[0]){sp(D,d.img,await pic(t.files[0],+d.w,d.img==='logo'?.9:.75));drawAd()}
  else if(d.ph){for(const f of t.files){D.photos.push(await pic(f,900,.7));D._ph.push(null)};drawAd()}else if(d.cp!==undefined&&t.files&&t.files[0]){D[d.cp][+d.ci].u=await pic(t.files[0],900,.72);drawAd()}else if(d.gl){for(const f of t.files)D.gallery.push({u:await pic(f,900,.72),d:GS.d,dd:GS.dd,y:GS.y,mo:GS.mo});drawAd()}else if(d.mi!==undefined&&t.files&&t.files[0]){D.members[d.mi].p=await pic(t.files[0],520,.78);drawAd()}}catch(x){toast('ছবিটি পড়া যায়নি')}};
@@ -454,7 +470,7 @@ async function load(){
 }
 async function save(){
  const {photos,_ph,st:_st,...main}=D;COLS.forEach(c=>delete main[c]);const members=D.members;
- if(JSON.stringify(main).length>900000)return toast('লোগো/ব্যানারের ছবি অনেক বড়, ছোট ছবি দিন');
+ if(JSON.stringify(main).length>900000)return toast('লোগো, ব্যানার বা স্কোয়াডের ছবি অনেক বড় হয়ে গেছে, ছোট ছবি দিন');
  toast('সংরক্ষণ হচ্ছে…');
  try{
   const ops=[setDoc(doc(db,'site','main'),main)];
@@ -524,6 +540,16 @@ const ro=()=>{if(D&&D.committee)D.committee.forEach((c,k)=>{c.o=k+1})};
 const comSec=()=>{const L=(S.committee||[]).filter(c=>c.n&&c.n.trim()).sort((a,b)=>(a.o||0)-(b.o||0));if(!L.length)return adm?'<section><h2 class="sh">পরিচালনা কমিটি</h2><p class="em" style="border:1.5px dashed var(--ln);border-radius:16px;padding:20px">এখনো কেউ যোগ করা হয়নি। ☰ মেনু → অ্যাডমিন প্যানেল → পরিচালনা কমিটি থেকে যোগ করুন। (এই লেখা শুধু অ্যাডমিন দেখছেন)</p></section>':'';
  return `<section><h2 class="sh">পরিচালনা কমিটি</h2><div class="ms">${L.map(c=>`<article class="cm">${c.u?`<img src="${E(c.u)}" alt="">`:`<div class="av2">${E(ini(c.n))}</div>`}<b>${E(c.n)}</b>${c.r?`<span>${E(c.r)}</span>`:''}</article>`).join('')}</div></section>`};
 const comUI=()=>D.committee.map((c,i)=>{const q=q3('committee',i);return `<div class="mr">${thumb(c.u,'committee',i)}<label>নাম</label><input ${q('n')} value="${E(c.n)}"><label>পদ</label><input ${q('r')} value="${E(c.r)}" placeholder="যেমন: সভাপতি"><div style="display:flex;gap:8px;margin-top:10px"><button class="pb g" data-x="up" data-i="${i}" aria-label="ওপরে সরান">↑</button><button class="pb g" data-x="dn" data-i="${i}" aria-label="নিচে সরান">↓</button><button class="pb g" data-x="dc" data-cc="committee" data-i="${i}" style="margin-left:auto">মুছুন</button></div></div>`}).join('')+addB('committee','+ নতুন সদস্য যোগ');
+const lsN=o=>Object.assign({u:'',vs:'',...dt0()},o.ls||{});
+const lsCard=()=>{const l=lsN(S);
+ if(!l.u)return adm?'<div class="lsx hint" role="note"><span class="lsi2">'+svg('users')+'</span><span class="lst"><b>সর্বশেষ স্কোয়াড</b><small style="white-space:normal">এখনো যোগ করা হয়নি। ☰ মেনু → অ্যাডমিন প্যানেল → সর্বশেষ স্কোয়াড থেকে ছবি, তারিখ ও বিপক্ষ দল যোগ করুন। (এই লেখা শুধু অ্যাডমিন দেখছেন)</small></span></div>':'';
+ const sub=[l.y?dtx(l):'',l.vs?'বনাম '+l.vs:''].filter(Boolean).join(' · ');
+ return `<button class="lsx" data-ls="1" aria-label="সর্বশেষ স্কোয়াড"><span class="lsi2">${svg('users')}</span><span class="lst"><b>সর্বশেষ স্কোয়াড</b>${sub?`<small>${E(sub)}</small>`:''}</span><span class="lsa">›</span></button>`};
+function openLs(){const l=lsN(S);if(!l.u)return;closeMem();const d=document.createElement('div');d.className='mx';d.id='md';
+ d.innerHTML=`<div class="mp lsm" role="dialog" aria-label="সর্বশেষ স্কোয়াড"><div class="lsp"><button class="x" aria-label="বন্ধ">✕</button><img src="${E(l.u)}" alt=""></div><div class="lsb"><span class="pill" style="background:#e0663a">সর্বশেষ স্কোয়াড</span>${l.vs?`<h3>বনাম ${E(l.vs)}</h3>`:''}${l.y?`<p>${E(dtx(l))}</p>`:''}</div></div>`;
+ d.onclick=e=>{if(e.target===d||e.target.closest('.x'))closeMem()};document.body.appendChild(d)}
+const lsUI=()=>{D.ls=lsN(D);const l=D.ls;return `<label>স্কোয়াডের ছবি</label>${l.u?`<img src="${E(l.u)}" alt="" style="height:80px;border-radius:8px;display:block;margin-bottom:6px">`:''}<input type="file" accept="image/*" data-img="ls.u" data-w="1000">${l.u?' <button class="pb g" data-x="clr" data-p="ls.u">ছবি সরান</button>':''}<label>কত তারিখের স্কোয়াড (দিন / মাস / সাল)</label><div class="g3">${selD(l.dd,'data-lsf="dd"')}${selM(l.mo,'data-lsf="mo"')}${selY(l.y,'data-lsf="y"')}</div><label>কোন দলের বিপক্ষে</label><input data-p="ls.vs" value="${E(l.vs)}" placeholder="যেমন: সন্দ্বীপ ইউনাইটেড">`};
+UI.ls=lsUI;
 const P={image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',award:'<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',shirt:'<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',trend:'<path d="M23 6 13.5 15.5 8.5 10.5 1 18"/><path d="M17 6h6v6"/>',login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>'};
 Object.assign(P,{home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>',edit:'<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'});
 const NAV=[['#home','হোম','home'],['#gallery','গ্যালারি','image'],['#members','সদস্য','users'],['#achievements','অর্জন','award'],['#events','ইভেন্ট','calendar'],['#jersey','জার্সি','shirt'],['#about','পরিচিতি','info']];
